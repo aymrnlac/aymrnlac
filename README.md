@@ -11,6 +11,16 @@ Small, zero-dependency CLIs verified against independent test oracles.
 | [`import-dom`](https://github.com/aymrnlac/import-dom) | TypeScript / Node (zero deps) | Cooper-Harvey-Kennedy dominator tree computing exact single-cut removal savings on `package-lock.json` lockfiles and JS/TS import graphs. |
 | [`retrystorm`](https://github.com/aymrnlac/retrystorm) | Python 3.12 (stdlib) | Analytical hop-amplification and discrete-event queueing simulator catching deadline overruns and metastable retry-storm collapse. |
 
+## Claude Code Agent Skills
+
+| Skill | Summary |
+| :--- | :--- |
+| [`yaml-coerce`](https://github.com/aymrnlac/yaml-coerce) | Deterministic YAML 1.1 vs 1.2 scalar coercion scanner (`3.10 -> 3.1`, `NO -> false`, `22:22 -> 1342`, `0755 -> 493`) with `--fix-suggest`. |
+| [`winlinux-parity`](https://github.com/aymrnlac/winlinux-parity) | Git-index Windows-to-Linux CI parity checker (case collisions, exact-case imports/links, `100644`/CRLF shebangs, reserved names) with `--fix-commands`. |
+| [`timebomb`](https://github.com/aymrnlac/timebomb) | Authoritative UTC clock + expiry sweep for dates, JWT `exp`/`nbf`, PEM cert `notAfter` (stdlib DER), and EOL runners/runtimes. |
+
+Install via `npx skills add aymrnlac/<repo>` (or Claude Code `/plugin marketplace add aymrnlac/<repo>`).
+
 ## Snapshots
 
 ### `globproof`
