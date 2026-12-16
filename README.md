@@ -7,6 +7,7 @@ Small, zero-dependency CLIs verified against independent test oracles.
 
 | Project | Stack | Summary |
 | :--- | :--- | :--- |
+| [`ghostbytes`](https://github.com/aymrnlac/ghostbytes) | Rust (zero deps) | Binary ghost-data X-Ray for JPEG, PNG, PDF, ZIP/DOCX/XLSX, and SQLite with an offline light/dark forensic HTML report and lossless JPEG/PNG scrubber. |
 | [`globproof`](https://github.com/aymrnlac/globproof) | Rust (zero deps) | Formal NFA→DFA + BFS witness prover for `.gitignore`, `.dockerignore`, and `CODEOWNERS` shadowing, unreachable negations, and semantic diffs. |
 | [`import-dom`](https://github.com/aymrnlac/import-dom) | TypeScript / Node (zero deps) | Cooper-Harvey-Kennedy dominator tree computing exact single-cut removal savings on `package-lock.json` lockfiles and JS/TS import graphs. |
 | [`retrystorm`](https://github.com/aymrnlac/retrystorm) | Python 3.12 (stdlib) | Analytical hop-amplification and discrete-event queueing simulator catching deadline overruns and metastable retry-storm collapse. |
