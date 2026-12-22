@@ -1,31 +1,42 @@
 # aymrnlac
 
-Zero-dependency developer tools, binary forensics utilities, and deterministic Claude Code agent skills in **Rust**, **TypeScript**, and **Python**.  
-Every repository is offline-first, MIT-licensed, verified against independent test oracles, and tested on multi-OS GitHub Actions CI.
+I build small developer tools and Claude Code skills in Rust, TypeScript, and Python.
 
-## Flagship CLI Tools
+Everything here runs offline with zero third-party packages. No accounts, no API keys, and no giant dependency installs just to run one command. Every project is MIT licensed and tested on Linux and Windows (plus macOS for the Rust binaries).
 
-| Repository | Stack | Core Problem Solved |
+## Command-line tools
+
+If you are new to any of these, start with `ghostbytes`. You can download a ready-to-run file and test it in ten seconds without installing a programming language.
+
+| Tool | Language | What it helps you do |
 | :--- | :--- | :--- |
-| [**`ghostbytes`**](https://github.com/aymrnlac/ghostbytes) | Rust (`#![forbid(unsafe_code)]`, 0 deps) | Binary ghost-data X-Ray for JPEG, PNG, PDF, ZIP/DOCX/XLSX, and SQLite with an offline light/dark forensic HTML report and lossless JPEG/PNG scrubber. |
-| [**`globproof`**](https://github.com/aymrnlac/globproof) | Rust (0 deps) | Compiles `.gitignore`, `.dockerignore`, and `CODEOWNERS` into NFA→DFA and synthesizes shortest BFS witness paths for shadowed rules, unreachable negations, and diffs. |
-| [**`import-dom`**](https://github.com/aymrnlac/import-dom) | TypeScript / Node (0 deps) | Cooper-Harvey-Kennedy dominator tree computing exact single-cut removal savings across `package-lock.json` lockfiles and local JS/TS import graphs. |
-| [**`retrystorm`**](https://github.com/aymrnlac/retrystorm) | Python 3.12 (stdlib) | Analytical hop-amplification & deadline-overrun checker paired with a seeded discrete-event simulator detecting metastable retry-storm collapse. |
+| [**ghostbytes**](https://github.com/aymrnlac/ghostbytes) | Rust | Checks photos, PDFs, Word/ZIP files, and SQLite databases for old cropped or deleted data still hiding inside before you share them. |
+| [**globproof**](https://github.com/aymrnlac/globproof) | Rust | Finds broken or overridden rules in `.gitignore`, `.dockerignore`, and `CODEOWNERS` files, and shows an exact example path that breaks. |
+| [**import-dom**](https://github.com/aymrnlac/import-dom) | TypeScript / Node | Tells you how many packages or kilobytes you will actually delete if you remove one dependency from a JavaScript or TypeScript project. |
+| [**retrystorm**](https://github.com/aymrnlac/retrystorm) | Python 3.12 | Simulates what happens when microservices retry each other during a short outage, and tests whether adding a retry budget stops the crash. |
 
-## Claude Code Agent Skills
+## Skills for Claude Code
 
-Deterministic, zero-dependency Python 3.12 skills packaged for `npx skills add aymrnlac/<repo>`, Claude Code `/plugin marketplace add aymrnlac/<repo>`, or direct copy into `~/.claude/skills/`.
+These add small local Python scripts to Claude Code so Claude checks facts directly instead of guessing from memory.
 
-| Skill | What It Verifies Deterministically |
+| Skill | What it catches |
 | :--- | :--- |
-| [**`yaml-coerce`**](https://github.com/aymrnlac/yaml-coerce) | YAML 1.1 vs 1.2 scalar coercion traps (`3.10 -> 3.1`, `NO -> false`, `22:22 -> 1342`, `0755 -> 493`, duplicate keys) with `--fix-suggest`. |
-| [**`winlinux-parity`**](https://github.com/aymrnlac/winlinux-parity) | Windows-to-Linux CI breaks via the git index (case collisions, exact-case imports/links, `100644`/CRLF shebangs, reserved names, `MAX_PATH`) with `--fix-commands`. |
-| [**`timebomb`**](https://github.com/aymrnlac/timebomb) | Authoritative UTC `CLOCK:` check + expiry sweep across dates, JWT `exp`/`nbf`, PEM certificate `notAfter` (stdlib DER), and EOL runners/runtimes. |
+| [**yaml-coerce**](https://github.com/aymrnlac/yaml-coerce) | Unquoted YAML values that silently change type (like `3.10` turning into `3.1` or `NO` turning into `false`). |
+| [**winlinux-parity**](https://github.com/aymrnlac/winlinux-parity) | Files that work fine on Windows but break on Linux CI (wrong letter case in imports, missing execute bits, Windows CRLF line endings). |
+| [**timebomb**](https://github.com/aymrnlac/timebomb) | Expired dates in comments, expired JWT tokens, expiring SSL certificates, and old GitHub Actions runners checked against today's real UTC date. |
 
-## Verified CLI Output
+To add any skill in Claude Code, run:
+
+```bash
+npx skills add aymrnlac/<repo>
+```
+
+You can also add it inside Claude Code with `/plugin marketplace add aymrnlac/<repo>`, or just copy the `skills/<name>/` folder into `~/.claude/skills/`.
+
+## Quick previews
 
 <details open>
-<summary><strong><code>ghostbytes</code></strong> — 5-format binary ghost-data X-Ray + lossless scrub (<code>&lt;1ms</code>)</summary>
+<summary><strong>ghostbytes</strong> — check 5 demo files and scrub the JPEG/PNG leaks</summary>
 
 ```text
 $ ghostbytes demo --scrub
@@ -48,7 +59,7 @@ Summary: files scanned=5 | files with ghost data=5 | findings=13 | total ghost b
 </details>
 
 <details>
-<summary><strong><code>globproof</code></strong> — DFA shadowing &amp; BFS witness prover for <code>CODEOWNERS</code></summary>
+<summary><strong>globproof</strong> — find overridden rules in CODEOWNERS</summary>
 
 ```text
 $ cargo run --quiet -- check examples/CODEOWNERS.sample   # exit 1
@@ -68,7 +79,7 @@ found 2 hazard(s) (2 shadowed, 0 unreachable_negation, 0 redundant)
 </details>
 
 <details>
-<summary><strong><code>import-dom</code></strong> — Dominator-tree single-cut savings on <code>package-lock.json</code></summary>
+<summary><strong>import-dom</strong> — see how many packages one removal really deletes</summary>
 
 ```text
 $ node src/cli.ts --lock examples/sample-lock.json --top 5
@@ -87,7 +98,7 @@ Rank | Package            | Exclusive Cut | Reachable | Share
 </details>
 
 <details>
-<summary><strong><code>retrystorm</code></strong> — Metastable retry-storm collapse vs. retry-budget recovery</summary>
+<summary><strong>retrystorm</strong> — watch a 5-second fault snowball, then test the fix</summary>
 
 ```text
 $ python -m retrystorm check examples/checkout_cascade.json --seed 42 --compare-fix
@@ -100,8 +111,6 @@ $ python -m retrystorm check examples/checkout_cascade.json --seed 42 --compare-
 
 </details>
 
-## Engineering Principles
+## How I build these
 
-- **Zero external dependencies by default** — standard library, `#![forbid(unsafe_code)]`, and clean algorithms before pulling in transitive dependency trees.
-- **Oracle-verified correctness** — core engines are cross-checked against independent brute-force matchers, analytical bounds, or corrupt-byte fuzz suites.
-- **Deterministic & offline** — reproducible seeds, structured JSON output, explicit CI exit codes, and zero runtime network calls.
+I stick to standard libraries whenever I can, test core logic against brute-force reference checks, and keep every tool offline so it works the same way on your laptop as it does in CI.
