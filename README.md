@@ -4,6 +4,12 @@ I build small developer tools and Claude Code skills in Rust, TypeScript, and Py
 
 Everything here runs offline with zero third-party packages. No accounts, no API keys, and no giant dependency installs just to run one command. Every project is MIT licensed and tested on Linux and Windows (plus macOS for the Rust binaries).
 
+## 48-second walkthrough
+
+Watch how all seven tools work together in under a minute:
+
+https://github.com/user-attachments/assets/3174f9c0-a9b6-4846-af2a-9958787c93bb
+
 ## Command-line tools
 
 If you are new to any of these, start with `ghostbytes`. You can download a ready-to-run file and test it in ten seconds without installing a programming language.
